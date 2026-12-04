@@ -72,12 +72,10 @@ header a:hover { color: #fff; }
   border-radius: 4px;
   padding: 10px 14px;
 }
-.kpi.bad  { border-top: 3px solid #cc2200; }
-.kpi.good { border-top: 3px solid #1a8a1a; }
+.kpi { border-top: 3px solid #004494; }
 .kpi-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.07em; color: #5a7090; margin-bottom: 4px; }
 .kpi-val   { font-size: 1.25rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.kpi.bad  .kpi-val { color: #cc2200; }
-.kpi.good .kpi-val { color: #1a8a1a; }
+.kpi-val { color: #003070; }
 .kpi-sub { font-size: 0.65rem; color: #7a8aaa; margin-top: 3px; line-height: 1.4; }
 
 /* panel */
@@ -91,10 +89,10 @@ header a:hover { color: #fff; }
 
 .legend-row { display: flex; gap: 14px; flex-wrap: wrap; }
 .legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: rgba(255,255,255,0.8); }
-.swatch-bar  { width: 10px; height: 10px; border-radius: 2px; background: #f4a832; display: inline-block; }
+.swatch-bar  { width: 10px; height: 10px; border-radius: 2px; background: #b8c4d4; display: inline-block; }
 .swatch-line { width: 16px; height: 3px; border-radius: 1px; background: #2a7bbf; display: inline-block; }
 
-#chart { width: 100%; height: 320px; }
+#chart, #fleet { width: 100%; height: 300px; }
 
 /* body text */
 .section { margin-bottom: 20px; }
@@ -111,11 +109,8 @@ thead th { background: #e8f0fa; color: #3a5070; font-weight: 700; font-size: 0.6
 tbody tr { border-bottom: 1px solid #e8f0fa; }
 tbody td { padding: 6px 12px; color: #4a5a70; font-variant-numeric: tabular-nums; }
 tbody td.hour { color: #8898b0; }
-tbody td.spike  { color: #cc2200; font-weight: 600; }
-tbody td.zero   { color: #8898b0; font-style: italic; }
-tbody td.peak   { color: #e07000; font-weight: 600; }
-tbody td.smooth { color: #1a6fbf; font-weight: 600; }
-tbody td.vgood  { color: #1a8a1a; font-size: 0.72rem; }
+tbody td.so { color: #1a5f9f; font-weight: 600; }
+tbody td.note { color: #5a6a80; font-size: 0.74rem; }
 
 /* params table */
 .params-panel .panel-body { padding: 0; }
@@ -138,35 +133,33 @@ tbody td.vgood  { color: #1a8a1a; font-size: 0.72rem; }
   <div class="article-header">
     <div class="eyebrow">Анализ · Пазарен дизайн · EUPHEMIA · 2026</div>
     <h2>Storage Orders: Край на лошото наддаване</h2>
-    <p class="deck">Проблемът не е в отделната батерия — в координацията. Всеки оператор подава заявки независимо, без да знае кога и колко ще заредят или разредят останалите. Резултатът: неравномерно зареждане, неравномерно разреждане, нестабилни цени. Storage orders дават на EUPHEMIA пълна картина — и той оптимизира всичко едновременно.</p>
-    <div class="dateline">Борсови цени ден напред IBEX/SDAC · България · 30 юни 2026 г.</div>
+    <p class="deck">Проблемът не е в отделната батерия, а в координацията. Всеки оператор подава график, без да знае какво правят останалите. Резултатът на 30 юни: батериите зареждат в часове, които сами поскъпват, и разреждат рано, на ниска цена, докато истинският пик остава непокрит. Storage orders дават на EUPHEMIA пълна картина и тя разпределя зареждането и разреждането така, че цените да се изравнят.</p>
+    <div class="dateline">Цени ден напред IBEX/SDAC (15 мин.) и батериен флот по данни на ЕСО · България · 30 юни 2026 г.</div>
   </div>
 
-  <!-- KPI strip -->
   <div class="kpi-strip">
-    <div class="kpi bad">
-      <div class="kpi-label">Дневен push (без SO)</div>
-      <div class="kpi-val">105 EUR/MWh</div>
-      <div class="kpi-sub">11:00 и 13:15 — застъпени графици за зареждане</div>
+    <div class="kpi">
+      <div class="kpi-label">Разреждане на ниска цена</div>
+      <div class="kpi-val">1 770 MWh</div>
+      <div class="kpi-sub">18:45–20:30, ср. 175 EUR/MWh</div>
     </div>
-    <div class="kpi bad">
+    <div class="kpi">
       <div class="kpi-label">Непокрит пик</div>
       <div class="kpi-val">519 EUR/MWh</div>
-      <div class="kpi-sub">22:00 — вечерният пик остава непокрит</div>
+      <div class="kpi-sub">22:00, разреждането вече намалява</div>
     </div>
-    <div class="kpi good">
-      <div class="kpi-label">Равен ценови под (SO)</div>
-      <div class="kpi-val">~20 EUR/MWh</div>
-      <div class="kpi-sub">08:30–17:00 — една цена за всеки 15-мин. интервал на зареждане</div>
+    <div class="kpi">
+      <div class="kpi-label">Зареждане със SO</div>
+      <div class="kpi-val">~52 EUR/MWh</div>
+      <div class="kpi-sub">една цена 08:30–17:00 (сега 10–105)</div>
     </div>
-    <div class="kpi good">
-      <div class="kpi-label">Нетна печалба (SO)</div>
-      <div class="kpi-val">+34 600 EUR</div>
-      <div class="kpi-sub">на ден / 100 MW батерия</div>
+    <div class="kpi">
+      <div class="kpi-label">Разреждане със SO</div>
+      <div class="kpi-val">~250 EUR/MWh</div>
+      <div class="kpi-sub">една цена извън 20:45–22:00</div>
     </div>
   </div>
 
-  <!-- chart -->
   <div class="panel">
     <div class="panel-header">
       <span>Цени ден напред на 15 мин. — 30 юни 2026 г.</span>
@@ -178,21 +171,30 @@ tbody td.vgood  { color: #1a8a1a; font-size: 0.72rem; }
     <div id="chart"></div>
   </div>
 
-  <!-- Problem -->
-  <div class="section">
-    <div class="section-label">Проблемът</div>
-    <h3>Батериите трябва да познаят — и грешат</h3>
-    <p>В текущия пазар ден напред всеки оператор на батерия подава отделни оферти за покупка и продажба до 12:00 ч. CET деня преди доставката — независимо от останалите. Никой не знае кога другите ще заредят или разредят.</p>
-    <p>На българския пазар <strong>няма ограничение</strong> кога и на каква цена батерия може да купува. На практика операторите използват <strong>AI оптимизатори</strong>: модел прогнозира утрешните цени и връща готов график „зареждай в тези часове, разреждай в тези“. Графикът се подава като оферти с висок ценови лимит — т.е. батерията купува почти на всяка цена. Всеки оптимизатор вижда едни и същи „евтини“ часове, но не и графиците на останалите. Резултат: флотът се струпва в едни и същи часове, а собственото му търсене <strong>вдига цената, на която зарежда</strong>. Нищо в пазарните правила не спира график, който сам си прави часа скъп.</p>
-    <p>Следствието се вижда на 30 юни (15-минутни цени): от 08:30 до 09:45 цената е 10–15 EUR/MWh, после скача на 66, на <strong>105 EUR/MWh в 11:00</strong>, стои на 66–80, пак <strong>100–105 EUR/MWh в 13:00–13:15</strong>, пада на 15–18 в 14:00, на 15 в 16:00 и на 13 в 17:00. Тези скокове не са естествени — това е зарядното търсене на батериите, което <strong>пушва цената нагоре</strong> в интервалите, където графиците им се застъпват. Съседните интервали остават на 10–18 EUR/MWh и са недоизползвани.</p>
-    <p>Флотът плаща 66–105 EUR/MWh за енергия, която е можел да купи за ~20 EUR/MWh 15 минути или час по-късно. А вечерният пик стигна <strong>519 EUR/MWh</strong> (22:00), с 500 EUR/MWh в 21:30 — без координация и разреждането не попада оптимално.</p>
+  <div class="panel">
+    <div class="panel-header">
+      <span>Батериен флот (ЕСО), MW — разреждане +, зареждане −</span>
+      <div class="legend-row">
+        <div class="legend-item"><span class="swatch-bar"></span>Реално</div>
+        <div class="legend-item"><span class="swatch-line"></span>Със storage orders (симул.)</div>
+      </div>
+    </div>
+    <div id="fleet"></div>
   </div>
 
-  <!-- Fix -->
+  <div class="section">
+    <div class="section-label">Проблемът</div>
+    <h3>Батериите следват прогнози, а не пазара</h3>
+    <p>Всеки оператор подава отделни оферти за покупка и продажба до 12:00 ч. CET деня преди доставката, без да знае какво правят останалите.</p>
+    <p>На българския пазар <strong>няма ограничение</strong> кога и на каква цена батерия може да купува или продава. Операторите използват <strong>AI оптимизатори</strong>: модел прогнозира утрешните цени и връща готов график „зареждай тогава, разреждай тогава“. Графикът се подава с широки ценови лимити, т.е. батерията купува и продава почти на всяка цена. Всички оптимизатори виждат едни и същи „евтини“ и „скъпи“ часове, но не и графиците на останалите. Нищо в пазарните правила не спира график, който сам си разваля цената.</p>
+    <p><strong>Зареждане.</strong> Флотът зарежда до 1 900 MW. Най-силно зарежда в 11:00–12:15, а не в най-евтините интервали. В 08:30–09:45 цената е 10–15 EUR/MWh, но флотът зарежда едва 150–1 100 MW. В 11:00 зарежда 1 800 MW и цената скача на <strong>105 EUR/MWh</strong>. Същото става в 13:00–13:15 (100–105 EUR/MWh), докато в 14:00 и 16:00 цената пада на 15–18.</p>
+    <p><strong>Разреждане.</strong> Флотът започва да разрежда в 18:30 и до 20:30 вече дава 800–2 200 MW. В 18:45, 19:15–19:45, 20:00 и 20:30 цената е само 160–186 EUR/MWh: <strong>1 770 MWh са продадени на средно 175 EUR/MWh</strong>, а самото разреждане ги избутва надолу до ~160. По-късно идват 500 EUR/MWh в 21:30 и <strong>519 EUR/MWh в 22:00</strong>. Тогава разреждането вече спада (2 300 → 2 000 → 800 MW до 23:45). Енергията е изхарчена рано.</p>
+  </div>
+
   <div class="section">
     <div class="section-label">Решението</div>
     <h3>Storage orders оставят EUPHEMIA да реши кога</h3>
-    <p>Едно <strong>storage order</strong> в EUPHEMIA (европейският алгоритъм за съвместно изчистване ден напред) замества отделните оферти за покупка/продажба с едно физическо описание на актива. Алгоритъмът оптимизира целия 24-часов ден едновременно.</p>
+    <p>Едно <strong>storage order</strong> в EUPHEMIA (европейският алгоритъм за съвместно изчистване ден напред) замества отделните оферти за покупка и продажба с физическо описание на актива. Алгоритъмът оптимизира целия ден наведнъж и вижда всички батерии едновременно.</p>
   </div>
 
   <!-- Params table -->
@@ -216,52 +218,42 @@ tbody td.vgood  { color: #1a8a1a; font-size: 0.72rem; }
   </div>
 
   <div class="section">
-    <div class="section-label">Равен ценови под</div>
-    <h3>С SO всеки зареждащ час има една и съща цена</h3>
-    <p>Със storage orders батерията не подава график — подава физиката си. EUPHEMIA вижда целия флот и разпределя зареждането сама: добавя зарядно търсене в най-евтиния час, докато той престане да е най-евтиният, после в следващия, и т.н. Оптимумът е <strong>изравняване</strong>: във всички часове, в които флотът зарежда, цената е една и съща — ~20 EUR/MWh за всеки 15-минутен интервал от 08:30 до 17:00.</p>
-    <p>Ако един интервал излезе по-скъп от другите, алгоритъмът просто премества зареждане от него към по-евтин — затова скокове като 105 EUR/MWh в 11:00 и 13:15 не могат да се образуват. Зареждането никога не вдига цената над тази в останалите зарядни часове, защото тогава би било по-евтино да се зареди другаде.</p>
-    <p><strong>Безубезна логика:</strong> цена на продажба &gt; <code>цена_зареждане / 0,9 + 133</code>. При зареждане 20 EUR/MWh: прагът е 20/0,9 + 133 = <strong>155 EUR/MWh</strong>. Вечерните интервали 18:30–23:45 (225–519 EUR/MWh) са далеч над прага — разреждане.</p>
-    <p>Същият праг важи и през нощта, и SO се задейства <strong>всеки път, когато разликата има значение</strong> — не само за основния дневен цикъл. На 15 минути нощта има къси върхове: 202 EUR/MWh в 00:00, 208 в 01:00, 190 в 02:00. Всички са над 155 EUR/MWh, затова батерията разрежда енергия, заредена предишния ден на ~20 EUR/MWh, и ги срязва до ~175. Почасовите средни (173, 189) ги скриват — в 15-минутните данни се виждат.</p>
+    <div class="section-label">Равни цени</div>
+    <h3>Една цена за зареждане, една цена за разреждане</h3>
+    <p>EUPHEMIA добавя зареждане в най-евтиния интервал, докато той престане да е най-евтиният, после в следващия, и т.н. Резултатът е <strong>изравняване</strong>: всеки интервал, в който флотът зарежда, има една и съща цена. На 30 юни това е ~52 EUR/MWh за 08:30–17:00, вместо днешното 10–105. Ако някой интервал излезе по-скъп, алгоритъмът мести зареждането другаде, затова скокове като 105 EUR/MWh в 11:00 не могат да се образуват.</p>
+    <p>Разреждането работи огледално. EUPHEMIA разрежда първо в най-скъпия интервал, докато той спре да е най-скъпият, и т.н. Със същата енергия (8 680 MWh вечер) интервалите 18:30–20:30 и 22:15–23:45 излизат на една цена, ~250 EUR/MWh. Енергията, продадена днес на 160–186 EUR/MWh, отива към по-късните часове. В 18:45 и 19:15–19:45 цената се връща до естественото си ниво (210–264 EUR/MWh), защото батериите вече не я избутват надолу.</p>
+    <p><strong>Ограничение: мощността.</strong> В 20:45–22:00 флотът и сега е близо до максимума си (~2 400 MW, най-високото измерено от ЕСО). Там равна цена не се постига: 21:30 пада от 500 на ~492, а 22:00 от 519 на ~478 EUR/MWh. По-равен пик изисква повече MW, не повече MWh.</p>
+    <p>Същата логика важи и през нощта: SO разрежда <strong>всеки път, когато разликата покрива цикъла</strong>. Нощните върхове от 202–208 EUR/MWh в 00:00–01:00 се изравняват на ~181.</p>
   </div>
 
-  <!-- Dispatch table -->
   <div class="panel">
-    <div class="panel-header">Оптимален диспечинг — 30 юни 2026 г.</div>
+    <div class="panel-header">Реално срещу storage orders — 30 юни 2026 г.</div>
     <div class="panel-body">
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Интервал</th><th>Реална цена</th><th>Действие (SO)</th><th>Цена със SO</th><th>Защо</th></tr></thead>
+          <thead><tr><th>Интервал</th><th>Реална цена</th><th>Флот реално</th><th>Цена със SO</th><th>Какво се променя</th></tr></thead>
           <tbody>
-            <tr><td class="hour">00:00, 01:00–01:30, 02:00</td><td class="peak">180–208 EUR/MWh</td><td>Разреждане 100 MW (125 MWh)</td><td class="smooth">175 EUR/MWh</td><td class="vgood">нощни върхове &gt; 155 → срязани</td></tr>
-            <tr><td class="hour">08:30–09:45</td><td class="zero">10–15 EUR/MWh</td><td>Зареждане</td><td class="smooth">20 EUR/MWh</td><td class="vgood">най-евтините интервали се изравняват</td></tr>
-            <tr><td class="hour">10:00–10:15</td><td>48–66 EUR/MWh</td><td>Зареждане</td><td class="smooth">20 EUR/MWh</td><td class="vgood">същата цена</td></tr>
-            <tr><td class="hour">11:00</td><td class="spike">105 EUR/MWh</td><td>Зареждане</td><td class="smooth">20 EUR/MWh</td><td class="vgood">без застъпени графици → без push</td></tr>
-            <tr><td class="hour">11:15–12:45</td><td>66–80 EUR/MWh</td><td>Зареждане</td><td class="smooth">20 EUR/MWh</td><td class="vgood">същата цена</td></tr>
-            <tr><td class="hour">13:00–13:15</td><td class="spike">100–105 EUR/MWh</td><td>Флотът зарежда</td><td class="smooth">20 EUR/MWh</td><td class="vgood">без застъпени графици → без push</td></tr>
-            <tr><td class="hour">14:00–17:00</td><td class="zero">13–70 EUR/MWh</td><td>Флотът зарежда</td><td class="smooth">20 EUR/MWh</td><td class="vgood">същата цена</td></tr>
-            <tr><td class="hour">18:30, 19:00, 20:15</td><td class="peak">279–298 EUR/MWh</td><td>Разреждане 100 MW</td><td class="smooth">232–243 EUR/MWh</td><td class="vgood">↓ изглаждане</td></tr>
-            <tr><td class="hour">20:45–21:15</td><td class="peak">350–406 EUR/MWh</td><td>Разреждане 100 MW</td><td class="smooth">274–307 EUR/MWh</td><td class="vgood">↓ ~−80 EUR/MWh</td></tr>
-            <tr><td class="hour">21:30</td><td class="spike">500 EUR/MWh</td><td>Разреждане 100 MW</td><td class="smooth">364 EUR/MWh</td><td class="vgood">↓ −136 EUR/MWh</td></tr>
-            <tr><td class="hour">22:00</td><td class="spike">519 EUR/MWh</td><td>Разреждане 100 MW</td><td class="smooth">376 EUR/MWh</td><td class="vgood">↓ дневният пик −143 EUR/MWh</td></tr>
-            <tr><td class="hour">22:15–23:45</td><td class="peak">225–337 EUR/MWh</td><td>Разреждане (частично)</td><td class="smooth">199–266 EUR/MWh</td><td class="vgood">↓ най-скъпите интервали</td></tr>
+            <tr><td class="hour">00:00–02:00</td><td>174–208</td><td>разреждане 100–950 MW</td><td class="so">181</td><td class="note">нощните върхове се изравняват</td></tr>
+            <tr><td class="hour">08:30–09:45</td><td>10–15</td><td>зареждане 150–1 140 MW</td><td class="so">52</td><td class="note">най-евтиното се използва изцяло</td></tr>
+            <tr><td class="hour">11:00</td><td>105</td><td>зареждане 1 810 MW</td><td class="so">52</td><td class="note">без застъпени графици няма скок</td></tr>
+            <tr><td class="hour">11:15–12:45</td><td>66–80</td><td>зареждане 1 600–1 920 MW</td><td class="so">52</td><td class="note">същата цена</td></tr>
+            <tr><td class="hour">14:00–17:00</td><td>13–70</td><td>зареждане 440–1 400 MW</td><td class="so">52</td><td class="note">същата цена</td></tr>
+            <tr><td class="hour">18:45, 19:15–20:30</td><td>160–186</td><td>разреждане 400–2 190 MW</td><td class="so">210–264</td><td class="note">не се разрежда на ниска цена</td></tr>
+            <tr><td class="hour">20:45–22:00</td><td>350–519</td><td>разреждане 2 010–2 380 MW</td><td class="so">344–492</td><td class="note">пълна мощност 2 400 MW</td></tr>
+            <tr><td class="hour">22:15–23:45</td><td>225–337</td><td>разреждане 810–1 900 MW</td><td class="so">248–266</td><td class="note">енергията стига до края на вечерта</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- Numbers -->
   <div class="section">
     <div class="section-label">Числата</div>
-    <h3>Какво печели батерията на този ден</h3>
-    <p>Батерия 100 MW / 400 MWh в устойчив дневен цикъл (започва и завършва деня със 125 MWh за нощта):<br>
-    <strong>Зареждане:</strong> 400 MWh × 20 EUR/MWh (16 интервала по 15 мин. в прозореца 08:30–17:00) = 8 000 EUR<br>
-    <strong>Нощно разреждане:</strong> 125 MWh × 175 EUR/MWh = 21 875 EUR<br>
-    <strong>Вечерно разреждане:</strong> 235 MWh в най-скъпите 15-мин. интервали × ср. 292 EUR/MWh = 68 600 EUR<br>
-    <strong>Цена на цикъла:</strong> 360 MWh × 133 = 47 880 EUR<br>
-    <strong>Нетна печалба: ~34 600 EUR/ден на 100 MW батерия.</strong></p>
-    <p>При лошо зареждане (стария начин) — зареждане при 66–105 EUR/MWh в застъпените интервали и разреждане извън най-скъпите — оценката е <strong>~8 250 EUR/ден</strong>. Storage orders <strong>увеличават приходите ~4 пъти</strong> — не от повече арбитраж, а от правилното му разпределяне.</p>
-    <p>При прогнозните 500 MW мрежови BESS в България до 2028 г., разликата е <strong>~130 000 EUR/ден</strong> спрямо некоординираното наддаване — около 48 млн. EUR/год.</p>
+    <h3>Какво се променя за флота и за пазара</h3>
+    <p><strong>Зареждане:</strong> 10 120 MWh. Днес струват 552 000 EUR (ср. 54,6 EUR/MWh), със SO 521 000 EUR (51,5 EUR/MWh): <strong>−31 000 EUR на ден</strong>.<br>
+    <strong>Разреждане вечер:</strong> 8 680 MWh. Приходът е почти същият (~2,74 млн. EUR), но идва от други интервали: 1 770 MWh, продадени днес за 175 EUR/MWh, се местят към 22:00–23:45.<br>
+    <strong>Цени вечер:</strong> средната цена за 18:30–23:45 не се променя (~291 EUR/MWh), но разликата между интервалите се свива от 160–519 на 210–492. Извън интервалите с пълна мощност цената е една: ~250 EUR/MWh.</p>
+    <p>Печалбата за флота не идва от „повече арбитраж“. Идва от това, че никой не си разваля цената: зареждането не вдига цената, на която зарежда, и разреждането не я сваля в часове, когато не е нужно.</p>
   </div>
 
   <!-- Status -->
@@ -285,83 +277,60 @@ tbody td.vgood  { color: #1a8a1a; font-size: 0.72rem; }
   </div>
 
   <div class="footnote">
-    <strong>Данни:</strong> Борсови цени ден напред IBEX/SDAC, България, 30 юни 2026 г., 15-минутна резолюция (96 интервала, софийско време). Цените „Със storage orders" са симулирани: зарядните интервали 08:30–17:00 се изравняват при 20 EUR/MWh; нощните върхове над 175 EUR/MWh се срязват; вечер разреждането намалява частта от цената над 160 EUR/MWh с 40%. Батерия 100 MW / 400 MWh, 90% ефективност, 133 EUR/MWh цена на цикъла. Цената на цикъла е взета от PNNL (2019) Energy Storage Technology and Cost Characterization Report, използван при подготовката на тестовите данни за EUPHEMIA Module 7. Финансовите показатели са илюстративни — не отчитат небаланс, мрежови такси или данъци.
+    <strong>Данни:</strong> Цени ден напред IBEX/SDAC, България, 30 юни 2026 г., 15-минутна резолюция (96 интервала, софийско време). Зареждане и разреждане на батерийния флот: SCADA данни на ЕСО, осреднени по 15 мин. <strong>Симулация:</strong> същата енергия за зареждане и разреждане като реалния флот, преразпределена за равна цена. Цената без батерии се оценява линейно (0,03 EUR/MWh на MW обед, 0,1 EUR/MWh на MW вечер и нощ), а мощността е ограничена до 1 950 MW зареждане и 2 400 MW разреждане (най-високото измерено). Резултатите са илюстративни, не отчитат небаланс, мрежови такси или данъци.
   </div>
 
 </div>
 
 <script>
-// 96 × 15-min slots, Sofia local time
 const slots = Array.from({length:96}, (_,i) => `${String(Math.floor(i/4)).padStart(2,'0')}:${String(i%4*15).padStart(2,'0')}`);
-// Actual 30 Jun 2026 BG DA prices, 15-min, EUR/MWh (eso-data/data/prices-2026-06.json)
-const actual = [201.62,165.35,165.35,159.08,207.68,193.45,180.01,174.35,189.84,173.91,155.41,150.37,160.35,155.28,156.02,154.64,166.89,157.37,155.37,154.2,161.74,155.82,156.56,156.23,149.12,165.01,159.4,171.68,162.78,176.73,140.65,118.27,110.15,100.77,10.0,9.99,15.01,10.0,13.64,13.64,65.85,48.36,16.52,15.33,105.0,65.85,65.85,65.85,65.84,65.85,80.0,71.58,100.09,105.0,65.84,65.84,18.0,15.34,40.0,60.0,65.84,65.78,65.85,70.09,15.33,30.82,15.33,42.5,12.73,65.84,65.85,117.64,120.0,154.73,286.33,171.74,297.78,160.15,164.24,160.15,185.73,279.39,184.65,350.22,350.03,405.68,500.0,365.99,519.29,316.17,306.77,336.63,225.28,300.0,297.77,228.88];
+// 30 Jun 2026, 15-min. price: IBEX/SDAC BG DA; ch/dis: ESO SCADA fleet MW; sim/so: storage-order simulation
+const price = [201.62, 165.35, 165.35, 159.08, 207.68, 193.45, 180.01, 174.35, 189.84, 173.91, 155.41, 150.37, 160.35, 155.28, 156.02, 154.64, 166.89, 157.37, 155.37, 154.2, 161.74, 155.82, 156.56, 156.23, 149.12, 165.01, 159.4, 171.68, 162.78, 176.73, 140.65, 118.27, 110.15, 100.77, 10.0, 9.99, 15.01, 10.0, 13.64, 13.64, 65.85, 48.36, 16.52, 15.33, 105.0, 65.85, 65.85, 65.85, 65.84, 65.85, 80.0, 71.58, 100.09, 105.0, 65.84, 65.84, 18.0, 15.34, 40.0, 60.0, 65.84, 65.78, 65.85, 70.09, 15.33, 30.82, 15.33, 42.5, 12.73, 65.84, 65.85, 117.64, 120.0, 154.73, 286.33, 171.74, 297.78, 160.15, 164.24, 160.15, 185.73, 279.39, 184.65, 350.22, 350.03, 405.68, 500.0, 365.99, 519.29, 316.17, 306.77, 336.63, 225.28, 300.0, 297.77, 228.88];
+const sim   = [181.0, 181.0, 181.0, 181.0, 181.0, 181.0, 181.0, 180.9, 181.0, 177.3, 155.2, 148.7, 158.9, 154.2, 154.4, 151.2, 162.3, 152.2, 152.3, 153.2, 159.2, 154.2, 153.8, 152.8, 145.7, 158.7, 155.6, 169.2, 165.2, 178.3, 140.2, 116.3, 109.4, 100.6, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 59.8, 71.8, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 51.5, 59.2, 63.8, 117.0, 115.9, 151.5, 248.5, 209.6, 248.5, 248.5, 243.5, 248.5, 248.5, 268.1, 248.5, 344.4, 347.7, 400.2, 491.5, 343.8, 478.5, 265.8, 248.6, 266.3, 248.5, 248.5, 248.5, 248.5];
+const ch    = [33, 34, 36, 35, 34, 35, 36, 36, 35, 39, 37, 33, 33, 33, 33, 41, 55, 59, 49, 48, 46, 46, 43, 40, 39, 72, 55, 44, 39, 36, 43, 78, 37, 12, 157, 245, 365, 507, 879, 1142, 1382, 1509, 1574, 1588, 1808, 1906, 1923, 1879, 1837, 1722, 1632, 1603, 1448, 1346, 1320, 1280, 1356, 1402, 1390, 1295, 1066, 826, 734, 627, 708, 666, 572, 498, 436, 223, 72, 26, 46, 39, 22, 30, 18, 19, 10, 3, 2, 1, 14, 7, 1, 0, 0, 7, 21, 8, 1, 15, 16, 3, 16, 13];
+const dis   = [955, 746, 546, 490, 460, 432, 257, 102, 102, 73, 35, 16, 19, 22, 17, 7, 9, 7, 18, 38, 21, 30, 15, 6, 5, 9, 17, 19, 63, 52, 29, 14, 13, 6, 2, 2, 4, 2, 6, 0, 1, 0, 0, 0, 10, 0, 0, 15, 0, 5, 7, 4, 104, 240, 96, 2, 16, 15, 15, 10, 0, 0, 4, 6, 3, 0, 1, 2, 1, 3, 4, 3, 5, 7, 321, 409, 913, 915, 803, 1043, 1735, 2288, 2186, 2349, 2378, 2345, 2315, 2185, 2013, 1904, 1819, 1712, 1611, 1534, 1355, 814];
+const so    = [1128, 555, 353, 235, 692, 521, 211, 0, 155, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1537, -1626, -1576, -1716, -1716, -1716, -902, -1613, -1716, -1716, -14, -1427, -1444, -1385, -1358, -1238, -674, -929, 0, 0, -745, -799, -1716, -1716, -1716, -1001, -587, -349, -251, 0, -1716, -1354, -1716, -795, -1716, 0, 0, 0, 0, 0, 677, 0, 1388, 13, 0, 157, 1105, 2400, 1534, 2400, 2400, 2400, 2400, 2400, 2400, 2400, 2400, 2400, 1363, 2046, 1832, 605];
+const fleet = dis.map((x, i) => x - ch[i]);
 
-// Simulated "with storage orders":
-// - 00:00–02:15: night peaks > 175 shaved (discharge of energy charged yesterday at ~20)
-// - 08:30–17:00: every charging slot clears at one equal price, 20 EUR/MWh (EUPHEMIA valley-fills)
-// - 18:00–23:45: discharge removes 40% of the price above 160 EUR/MWh
-const sim = actual.map((p, i) => {
-  if (i <= 9) return Math.min(p, 175);
-  if (i >= 34 && i <= 68) return 20;
-  if (i >= 72 && p > 160) return Math.round((160 + 0.6 * (p - 160)) * 10) / 10;
-  return p;
-});
-
-const barColors = actual.map((p, i) => {
-  if (i >= 34 && i <= 68 && p > 60) return '#c85000'; // pushed up by overlapping charging schedules
-  if (i >= 72 && p >= 400)          return '#aa1a1a'; // uncovered evening peak
-  if (i >= 72 && p > 200)           return '#d06000';
-  if (i <= 9 && p > 175)            return '#d06000'; // night peaks
-  if (i >= 34 && i <= 68)           return '#3a7030'; // cheap solar slots
-  return '#5a7aaa';
-});
-
+const BAR = '#b8c4d4', LINE = '#1a5f9f', INK = '#3a4a60';
 const ticks = slots.filter((_, i) => i % 12 === 0);
-const layout = {
-  paper_bgcolor: '#fff',
-  plot_bgcolor:  '#fff',
-  margin: {t: 16, r: 14, b: 36, l: 52},
-  bargap: 0.15,
-  xaxis: {
-    type: 'category', tickvals: ticks, ticktext: ticks,
-    gridcolor: '#e8f0fa', tickfont: {color: '#7a8aaa', size: 11},
-    showline: false, zeroline: false,
-  },
-  yaxis: {
-    title: {text: 'EUR/MWh', font: {color: '#5a7090', size: 11}},
-    gridcolor: '#e8f0fa', tickfont: {color: '#5a7090', size: 11},
-    zeroline: false, showline: false,
-  },
-  hovermode: 'x unified',
-  showlegend: false,
-  shapes: [
-    {type:'rect', x0:'08:30', x1:'17:00', y0:0, y1:1, yref:'paper',
-     fillcolor:'rgba(26,138,26,0.06)', line:{width:0}},
-    {type:'rect', x0:'18:30', x1:'23:45', y0:0, y1:1, yref:'paper',
-     fillcolor:'rgba(200,80,0,0.07)', line:{width:0}},
-  ],
-  annotations: [
-    {x:'11:00', y:105, text:'Застъпени AI графици<br>→ push нагоре', showarrow:true, arrowhead:2,
-     ax:-10, ay:-60, font:{size:10,color:'#c85000'}, arrowcolor:'#c85000'},
-    {x:'13:15', y:105, text:'', showarrow:true, arrowhead:2,
-     ax:-60, ay:-50, arrowcolor:'#c85000'},
-    {x:'22:00', y:519, text:'Непокрит пик 519', showarrow:true, arrowhead:2,
-     ax:-50, ay:-10, font:{size:10,color:'#aa1a1a'}, arrowcolor:'#aa1a1a'},
-    {x:'01:00', y:208, text:'Нощни върхове', showarrow:true, arrowhead:2,
-     ax:20, ay:-35, font:{size:10,color:'#d06000'}, arrowcolor:'#d06000'},
-    {x:'12:45', y:20, text:'Една цена ~20 EUR/MWh (SO)', showarrow:false,
-     font:{size:10,color:'#1a5f9f'}, yanchor:'bottom', yshift:16},
-  ],
+const base = {
+  paper_bgcolor: '#fff', plot_bgcolor: '#fff',
+  margin: {t: 16, r: 14, b: 36, l: 56},
+  bargap: 0.15, showlegend: false, hovermode: 'x unified',
+  xaxis: {type: 'category', tickvals: ticks, ticktext: ticks, gridcolor: '#eef2f7',
+          tickfont: {color: '#7a8aaa', size: 11}, showline: false, zeroline: false},
 };
+const note = (x, y, text, ax, ay) => ({x, y, text, showarrow: true, arrowhead: 0, arrowwidth: 1,
+  ax, ay, font: {size: 10, color: INK}, arrowcolor: '#8898b0'});
 
 Plotly.newPlot('chart', [
-  {type:'bar', name:'Реална цена', x:slots, y:actual,
-   marker:{color:barColors, opacity:0.85},
-   hovertemplate:'%{x}: <b>%{y} EUR/MWh</b><extra></extra>'},
-  {type:'scatter', name:'Със storage orders', x:slots, y:sim,
-   mode:'lines', line:{color:'#2a7bbf', width:2.5, shape:'hvh'},
-   hovertemplate:'%{x}: <b>%{y} EUR/MWh</b> (SO)<extra></extra>'},
-], layout, {responsive:true, displayModeBar:false});
+  {type: 'bar', x: slots, y: price, marker: {color: BAR},
+   hovertemplate: '%{x}: <b>%{y} EUR/MWh</b><extra>реално</extra>'},
+  {type: 'scatter', x: slots, y: sim, mode: 'lines', line: {color: LINE, width: 2.5, shape: 'hvh'},
+   hovertemplate: '%{y:.0f} EUR/MWh<extra>SO</extra>'},
+], {...base,
+  yaxis: {title: {text: 'EUR/MWh', font: {color: '#5a7090', size: 11}}, gridcolor: '#eef2f7',
+          tickfont: {color: '#5a7090', size: 11}, zeroline: false},
+  annotations: [
+    note('11:00', 105, '105: застъпено зареждане', -20, -45),
+    note('19:30', 164, 'ранно разреждане<br>на ~160', -10, -70),
+    note('22:00', 519, '519', -30, -5),
+    note('12:45', 52, 'SO: една цена ~52', 0, -40),
+  ]}, {responsive: true, displayModeBar: false});
+
+Plotly.newPlot('fleet', [
+  {type: 'bar', x: slots, y: fleet, marker: {color: BAR},
+   hovertemplate: '%{x}: <b>%{y} MW</b><extra>реално</extra>'},
+  {type: 'scatter', x: slots, y: so, mode: 'lines', line: {color: LINE, width: 2.5, shape: 'hvh'},
+   hovertemplate: '%{y} MW<extra>SO</extra>'},
+], {...base,
+  yaxis: {title: {text: 'MW', font: {color: '#5a7090', size: 11}}, gridcolor: '#eef2f7',
+          tickfont: {color: '#5a7090', size: 11}, zerolinecolor: '#c5d0de'},
+  annotations: [
+    note('19:30', 803, 'разрежда при 160–186', -40, -50),
+    note('23:45', 814, 'свършва преди края', -40, -40),
+  ]}, {responsive: true, displayModeBar: false});
 </script>
 </body>
 </html>
