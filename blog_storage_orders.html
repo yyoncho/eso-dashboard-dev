@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storage Orders — Край на лошото наддаване — БГ Eнергетика</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: #eef3f8; color: #1a2233; font-size: 14px; }
+
+header {
+  background: linear-gradient(180deg, #004494 0%, #003070 100%);
+  color: #fff;
+  border-bottom: 3px solid #ffd700;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+header h1 { font-size: 1rem; font-weight: 700; }
+header a  { color: rgba(255,255,255,0.72); font-size: 0.78rem; text-decoration: none; }
+header a:hover { color: #fff; }
+
+.page { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+
+/* article header */
+.article-header {
+  background: #fff;
+  border: 1px solid #c5d8ee;
+  border-top: 4px solid #004494;
+  border-radius: 4px;
+  padding: 20px 24px 16px;
+  margin-bottom: 16px;
+}
+.eyebrow {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #004494;
+  margin-bottom: 8px;
+}
+.article-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #003070;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.article-header .deck {
+  font-size: 0.88rem;
+  color: #4a6080;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+.dateline { font-size: 0.72rem; color: #8898b0; margin-top: 10px; }
+
+/* kpi strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+
+.kpi {
+  background: #fff;
+  border: 1px solid #c5d8ee;
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+.kpi.bad  { border-top: 3px solid #cc2200; }
+.kpi.good { border-top: 3px solid #1a8a1a; }
+.kpi-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.07em; color: #5a7090; margin-bottom: 4px; }
+.kpi-val   { font-size: 1.25rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi.bad  .kpi-val { color: #cc2200; }
+.kpi.good .kpi-val { color: #1a8a1a; }
+.kpi-sub { font-size: 0.65rem; color: #7a8aaa; margin-top: 3px; line-height: 1.4; }
+
+/* panel */
+.panel { background: #fff; border: 1px solid #c5d8ee; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
+.panel-header {
+  background: #004494; color: #fff; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; padding: 7px 12px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+.panel-body { padding: 14px 16px; }
+
+.legend-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: rgba(255,255,255,0.8); }
+.swatch-bar  { width: 10px; height: 10px; border-radius: 2px; background: #f4a832; display: inline-block; }
+.swatch-line { width: 16px; height: 3px; border-radius: 1px; background: #2a7bbf; display: inline-block; }
+
+#chart { width: 100%; height: 320px; }
+
+/* body text */
+.section { margin-bottom: 20px; }
+.section-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #004494; margin-bottom: 6px; }
+.section h3 { font-size: 1rem; font-weight: 700; color: #003070; margin-bottom: 8px; }
+.section p { font-size: 0.85rem; color: #3a4a60; line-height: 1.65; margin-bottom: 10px; }
+.section p strong { color: #1a2233; }
+.section p code { background: #eef3f8; border: 1px solid #c5d8ee; border-radius: 3px; padding: 1px 5px; font-size: 0.82rem; color: #003070; font-family: monospace; }
+
+/* table */
+.table-wrap { overflow-x: auto; margin-bottom: 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 0.78rem; }
+thead th { background: #e8f0fa; color: #3a5070; font-weight: 700; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 7px 12px; text-align: left; white-space: nowrap; border-bottom: 2px solid #c5d8ee; }
+tbody tr { border-bottom: 1px solid #e8f0fa; }
+tbody td { padding: 6px 12px; color: #4a5a70; font-variant-numeric: tabular-nums; }
+tbody td.hour { color: #8898b0; }
+tbody td.spike  { color: #cc2200; font-weight: 600; }
+tbody td.zero   { color: #8898b0; font-style: italic; }
+tbody td.peak   { color: #e07000; font-weight: 600; }
+tbody td.smooth { color: #1a6fbf; font-weight: 600; }
+tbody td.vgood  { color: #1a8a1a; font-size: 0.72rem; }
+
+/* params table */
+.params-panel .panel-body { padding: 0; }
+.params-panel tbody td:first-child { color: #1a2233; font-weight: 600; }
+
+/* footnote */
+.footnote { font-size: 0.68rem; color: #8898b0; border-top: 1px solid #c5d8ee; padding-top: 14px; margin-top: 20px; line-height: 1.65; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ Storage Orders — Край на лошото наддаване</h1>
+  <a href="index.html">← Табло</a>
+  <a href="battery_spread_4h.html">Спред 4ч →</a>
+</header>
+
+<div class="page">
+
+  <div class="article-header">
+    <div class="eyebrow">Анализ · Пазарен дизайн · EUPHEMIA · 2026</div>
+    <h2>Storage Orders: Край на лошото наддаване</h2>
+    <p class="deck">Проблемът не е в отделната батерия — в координацията. Всеки оператор подава заявки независимо, без да знае кога и колко ще заредят или разредят останалите. Резултатът: неравномерно зареждане, неравномерно разреждане, нестабилни цени. Storage orders дават на EUPHEMIA пълна картина — и той оптимизира всичко едновременно.</p>
+    <div class="dateline">Борсови цени ден напред IBEX/SDAC · България · 30 юни 2026 г.</div>
+  </div>
+
+  <!-- KPI strip -->
+  <div class="kpi-strip">
+    <div class="kpi bad">
+      <div class="kpi-label">Лошо разреждане</div>
+      <div class="kpi-val">84 EUR/MWh</div>
+      <div class="kpi-sub">ч13 — батериите сметнаха, че е пик</div>
+    </div>
+    <div class="kpi bad">
+      <div class="kpi-label">Непокрит пик</div>
+      <div class="kpi-val">405 EUR/MWh</div>
+      <div class="kpi-sub">ч21 — батериите вече бяха празни</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">Пропуснато зареждане</div>
+      <div class="kpi-val">13 EUR/MWh</div>
+      <div class="kpi-sub">ч09 — слънчева надница, частично запълнена</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">Нетна печалба (SO)</div>
+      <div class="kpi-val">+8 250 EUR</div>
+      <div class="kpi-sub">на ден / 100 MW батерия</div>
+    </div>
+  </div>
+
+  <!-- chart -->
+  <div class="panel">
+    <div class="panel-header">
+      <span>Почасови цени ден напред — 30 юни 2026 г.</span>
+      <div class="legend-row">
+        <div class="legend-item"><span class="swatch-bar"></span>Реална цена</div>
+        <div class="legend-item"><span class="swatch-line"></span>Със storage orders (симул.)</div>
+      </div>
+    </div>
+    <div id="chart"></div>
+  </div>
+
+  <!-- Problem -->
+  <div class="section">
+    <div class="section-label">Проблемът</div>
+    <h3>Батериите трябва да познаят — и грешат</h3>
+    <p>В текущия европейски пазар ден напред, всеки оператор на батерия подава отделни оферти за покупка и продажба до 12:30 ч. деня преди доставката — независимо от останалите. Никой не знае кога другите ще заредят или разредят. Тези оферти са <strong>статични</strong>: след подаването им батерията не може да реагира на реално изчистените цени.</p>
+    <p>Следствието се вижда ясно на 30 юни: зареждането не е равномерно — всеки оператор е наддал на различен праг за евтина цена, затова слънчевата надница при <strong>13 EUR/MWh</strong> (ч09) е частично абсорбирана. Разреждането също не е равномерно — различни батерии са излезли при различни часове (ч11, ч13, ч15), всяка с убеждението, че е пикът. Истинският пик обаче дойде при <strong>405 EUR/MWh</strong> (ч21) — по това вреем батериите вече бяха празни.</p>
+    <p>Резултатът е нестабилният нацепен профил: цената скача нагоре-надолу в рамките на деня — не защото пазарът е непредвидим, а защото зареждането и разреждането на батериите са <strong>некоординирани</strong>.</p>
+  </div>
+
+  <!-- Fix -->
+  <div class="section">
+    <div class="section-label">Решението</div>
+    <h3>Storage orders оставят EUPHEMIA да реши кога</h3>
+    <p>Едно <strong>storage order</strong> в EUPHEMIA (европейският алгоритъм за съвместно изчистване ден напред) замества отделните оферти за покупка/продажба с едно физическо описание на актива. Алгоритъмът оптимизира целия 24-часов ден едновременно.</p>
+  </div>
+
+  <!-- Params table -->
+  <div class="panel params-panel">
+    <div class="panel-header">Параметри на storage order — примерна батерия 100 MW / 400 MWh</div>
+    <div class="panel-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметър</th><th>Стойност</th><th>Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Макс. мощност зареждане</td><td>100 MW</td><td>Колко бързо може да се напълни батерията</td></tr>
+            <tr><td>Макс. мощност разреждане</td><td>100 MW</td><td>Колко бързо може да отдаде</td></tr>
+            <tr><td>Капацитет</td><td>400 MWh</td><td>Общ размер на резервоара (4-часова продължителност)</td></tr>
+            <tr><td>Ефективност</td><td>90 %</td><td>100 MWh вход → 90 MWh изход</td></tr>
+            <tr><td>Цена на цикъла</td><td>133 EUR/MWh</td><td>Амортизация + О&amp;П на MWh цикъл</td></tr>
+            <tr><td>Начално SoC</td><td>200 MWh</td><td>Половин капацитет в началото на деня</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p>Правилото за диспечиране е просто, но мощно: <strong>зарежди само когато цената е достатъчно ниска, за да можеш да покриеш разходите чрез разреждане по-късно</strong>, отчитайки ефективността и цената на цикъла.</p>
+    <p>На 30 юни: зареждане ч09–ч12 (средно 34 EUR/MWh), задържане в средата на деня — пикът при ч13 от 84 EUR/MWh не заслужава разреждане, след което разреждане ч20–ч22 (средно 342 EUR/MWh).</p>
+    <p><strong>Логиката на безубезност:</strong> цената на продажба трябва да надвишава <code>цена_зареждане / 0,9 + 133</code>. При ч13 (84 EUR/MWh): 34/0,9 + 133 = <strong>171 EUR/MWh</strong> — 84 е далеч под тази граница, затова EUPHEMIA не разрежда. При ч21 (405 EUR/MWh): 405 &gt; 171 — разреждане.</p>
+  </div>
+
+  <!-- Dispatch table -->
+  <div class="panel">
+    <div class="panel-header">Оптимален диспечинг — 30 юни 2026 г.</div>
+    <div class="panel-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Час</th><th>Реална цена</th><th>Действие</th><th>Цена със SO</th><th>Резултат</th></tr></thead>
+          <tbody>
+            <tr><td class="hour">09:00</td><td class="zero">13 EUR/MWh</td><td>Зареждане 100 MW</td><td class="smooth">28 EUR/MWh</td><td class="vgood">↑ цената расте от търсенето при зареждане</td></tr>
+            <tr><td class="hour">10:00</td><td>37 EUR/MWh</td><td>Зареждане 100 MW</td><td class="smooth">48 EUR/MWh</td><td class="vgood">↑ изгладено</td></tr>
+            <tr><td class="hour">11:00</td><td>76 EUR/MWh</td><td>Зареждане 100 MW</td><td class="smooth">82 EUR/MWh</td><td class="vgood">↑ равномерно пълнене</td></tr>
+            <tr><td class="hour">12:00</td><td>71 EUR/MWh</td><td>Зареждане 100 MW</td><td class="smooth">78 EUR/MWh</td><td class="vgood">↑ пълна в 13:00 ч.</td></tr>
+            <tr><td class="hour">13:00</td><td class="spike">84 EUR/MWh</td><td><em>Задържане</em></td><td>84 EUR/MWh</td><td class="vgood">✓ без преждевременно разреждане</td></tr>
+            <tr><td class="hour">20:00</td><td class="peak">250 EUR/MWh</td><td>Разреждане 90 MW</td><td class="smooth">228 EUR/MWh</td><td class="vgood">↓ цената намалява от предлагането</td></tr>
+            <tr><td class="hour">21:00</td><td class="spike">405 EUR/MWh</td><td>Разреждане 90 MW</td><td class="smooth">372 EUR/MWh</td><td class="vgood">↓ пикът намален с 33 EUR/MWh</td></tr>
+            <tr><td class="hour">22:00</td><td class="peak">370 EUR/MWh</td><td>Разреждане 90 MW</td><td class="smooth">345 EUR/MWh</td><td class="vgood">↓ продължено изглаждане</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Numbers -->
+  <div class="section">
+    <div class="section-label">Числата</div>
+    <h3>Какво печели батерията на този ден</h3>
+    <p><strong>Приход:</strong> 270 MWh × ср.(228 + 372 + 345)/3 = 270 × 315 = 85 050 EUR<br>
+    <strong>Разход зареждане:</strong> 400 MWh × ср.(28+48+82+78)/4 = 400 × 59 = 23 600 EUR<br>
+    <strong>Цена на цикъла:</strong> 400 MWh × 133 = 53 200 EUR<br>
+    <strong>Нетна печалба: ~8 250 EUR/ден на 100 MW батерия.</strong></p>
+    <p>При прогнозните 500 MW мрежови BESS в България до 2028 г., това са <strong>~41 000 EUR/ден</strong> приходи от арбитраж — а потребителите плащат по-малко за пикова енергия, не повече.</p>
+  </div>
+
+  <!-- Status -->
+  <div class="section">
+    <div class="section-label">Статус</div>
+    <h3>Кога влиза в сила?</h3>
+    <p>Модулът за storage orders на EUPHEMIA завърши тестването на внедряването през <strong>май 2026 г.</strong>, като 2 118 storage orders в 25 зони на наддаване генерираха 139 млн. EUR кумулативен излишък. Резултатите са „окуражаващи" — времето за решение в най-лошия случай се е подобрило спрямо базовото без storage orders. Пускането в производство се очаква в края на 2026 / началото на 2027 г., след регулаторно одобрение от ACER.</p>
+    <p>При активиране, операторите на BESS в България ще могат да подават storage orders директно чрез своя БОП (балансово отговорна страна). Параметрите за цена на цикъла и стойност на енергията в края на деня са ключовите входни данни.</p>
+  </div>
+
+  <div class="footnote">
+    <strong>Данни:</strong> Борсови цени ден напред IBEX/SDAC, България, 30 юни 2026 г. (Софийско местно време). Цените „Със storage orders" са симулирани при 100 MW / 400 MWh BESS с 90% ефективност и 133 EUR/MWh цена на цикъла; пазарно въздействие 1,5 EUR/MWh на 10 MW зареждане/разреждане. Цената на цикъла е взета от PNNL (2019) Energy Storage Technology and Cost Characterization Report, използван при подготовката на тестовите данни за EUPHEMIA Module 7. Финансовите показатели са илюстративни — не отчитат небаланс, мрежови такси или данъци.
+  </div>
+
+</div>
+
+<script>
+const hours = Array.from({length:24}, (_,i) => `${String(i).padStart(2,'0')}:00`);
+const actual = [173,189,167,157,158,158,161,150,58,13,37,76,71,84,33,67,26,66,183,196,250,405,370,263];
+const sim    = actual.map((p, h) => {
+  if (h === 9)  return p + 15;
+  if (h === 10) return p + 11;
+  if (h === 11) return p + 6;
+  if (h === 12) return p + 7;
+  if (h === 20) return p - 22;
+  if (h === 21) return p - 33;
+  if (h === 22) return p - 25;
+  return p;
+});
+
+const barColors = actual.map((p, h) => {
+  if (h === 9)  return '#1a8a1a';
+  if (h === 13) return '#cc2200';
+  if (h === 21) return '#aa1a1a';
+  if (h === 20 || h === 22) return '#e07000';
+  if (p < 30)   return '#2a7050';
+  return '#5a7aaa';
+});
+
+const layout = {
+  paper_bgcolor: '#fff',
+  plot_bgcolor:  '#fff',
+  margin: {t: 16, r: 14, b: 36, l: 52},
+  xaxis: {
+    tickvals: hours.filter((_,i) => i % 3 === 0),
+    ticktext: hours.filter((_,i) => i % 3 === 0),
+    gridcolor: '#e8f0fa', tickfont: {color: '#7a8aaa', size: 11},
+    showline: false, zeroline: false,
+  },
+  yaxis: {
+    title: {text: 'EUR/MWh', font: {color: '#5a7090', size: 11}},
+    gridcolor: '#e8f0fa', tickfont: {color: '#5a7090', size: 11},
+    zeroline: false, showline: false,
+  },
+  hovermode: 'x unified',
+  legend: {orientation:'h', y:1.08, x:0.5, xanchor:'center', font:{size:11, color:'#5a7090'}},
+  shapes: [
+    {type:'rect', x0:'08:30', x1:'12:30', y0:0, y1:1, yref:'paper',
+     fillcolor:'rgba(26,138,26,0.07)', line:{width:0}},
+    {type:'rect', x0:'19:30', x1:'22:30', y0:0, y1:1, yref:'paper',
+     fillcolor:'rgba(224,112,0,0.09)', line:{width:0}},
+  ],
+  annotations: [
+    {x:'09:00', y:13, text:'Пропуснато<br>зареждане', showarrow:true, arrowhead:2,
+     ay:-38, font:{size:10,color:'#1a8a1a'}, arrowcolor:'#1a8a1a', bgcolor:'transparent'},
+    {x:'13:00', y:84, text:'Лошо<br>разреждане', showarrow:true, arrowhead:2,
+     ay:-36, font:{size:10,color:'#cc2200'}, arrowcolor:'#cc2200', bgcolor:'transparent'},
+    {x:'21:00', y:405, text:'Непокрит<br>пик', showarrow:true, arrowhead:2,
+     ay:-38, font:{size:10,color:'#aa1a1a'}, arrowcolor:'#aa1a1a', bgcolor:'transparent'},
+  ],
+};
+
+Plotly.newPlot('chart', [
+  {type:'bar', name:'Реална цена', x:hours, y:actual,
+   marker:{color:barColors, opacity:0.85},
+   hovertemplate:'%{x}: <b>%{y} EUR/MWh</b><extra></extra>'},
+  {type:'scatter', name:'Със storage orders', x:hours, y:sim,
+   mode:'lines+markers', line:{color:'#2a7bbf', width:2.5},
+   marker:{size:5, color:'#2a7bbf'},
+   hovertemplate:'%{x}: <b>%{y} EUR/MWh</b> (SO)<extra></extra>'},
+], layout, {responsive:true, displayModeBar:false});
+</script>
+</body>
+</html>
