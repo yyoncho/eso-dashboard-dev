@@ -60,7 +60,7 @@ header a:hover { color: #fff; }
 /* kpi strip */
 .kpi-strip {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   margin-bottom: 16px;
 }
@@ -158,6 +158,11 @@ tbody td.note { color: #5a6a80; font-size: 0.74rem; }
       <div class="kpi-val">~290 EUR/MWh</div>
       <div class="kpi-sub">една цена 18:30–23:45 (сега 160–519)</div>
     </div>
+    <div class="kpi">
+      <div class="kpi-label">Спред със SO</div>
+      <div class="kpi-val">~271 EUR/MWh</div>
+      <div class="kpi-sub">по-висок от днешните ~260</div>
+    </div>
   </div>
 
   <div class="panel">
@@ -254,6 +259,29 @@ tbody td.note { color: #5a6a80; font-size: 0.74rem; }
     <strong>Разреждане вечер:</strong> 8 680 MWh. Днес носят 2,74 млн. EUR (ср. 315 EUR/MWh), със SO 2,52 млн. EUR (291 EUR/MWh). Флотът продава по-равномерно и не оставя пика да стигне 519, така че <strong>печалбата от пика отива при купувачите</strong>.<br>
     <strong>Цени вечер:</strong> средната цена за 18:30–23:45 не се променя (~291 EUR/MWh), но вместо 160–519 целият пик 18:30–23:45 е на една цена, ~291 EUR/MWh.<br>
     <strong>Флотът общо:</strong> −350 000 EUR за зареждане и −213 000 EUR приход от разреждане, т.е. <strong>~+140 000 EUR на ден</strong> спрямо днес.</p>
+    <p><strong>Крайният резултат: по-ниска цена на зареждане, по-ниска цена на разреждане и по-висок спред.</strong></p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">Цени за флота — днес срещу storage orders</div>
+    <div class="panel-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Зареждане</th><th>Разреждане</th><th>Спред</th></tr></thead>
+          <tbody>
+            <tr><td class="hour">Днес</td><td>54,6 EUR/MWh</td><td>315 EUR/MWh</td><td>~260 EUR/MWh</td></tr>
+            <tr><td class="hour">Storage orders</td><td class="so">~20 EUR/MWh</td><td class="so">~291 EUR/MWh</td><td class="so">~271 EUR/MWh</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p><strong>Зареждането поевтинява</strong>, защото флотът спира да вдига собствената си цена. Най-евтините интервали поскъпват леко (10 → 20), а интервалите със скокове поевтиняват много (105 → 20).</p>
+    <p><strong>Разреждането също поевтинява и точно това е целта.</strong> Днешните 315 EUR/MWh смесват две грешки: 1 770 MWh продадени рано за ~175 и пикове от 500–519, оставени без покритие. Изравняването маха и двете: ранните интервали поскъпват, пиковете изчезват, а средната пада до ~291. Купувачите не плащат 519.</p>
+    <p><strong>За батериите е важен спредът</strong>, не коя да е от двете цени поотделно. Той расте от ~260 на ~271 EUR/MWh: батериите печелят повече на цикъл, докато пикът пада. И купувачите, и батериите печелят от това, което некоординираните графици пилееха.</p>
+    <p><strong>Дългосрочно:</strong> с повече батерии под storage orders цената на зареждане ще расте, а пикът ще пада, докато спредът покрие само загубите и цикъла (~133 EUR/MWh). Това е нормална конкуренция.</p>
     <p>Ефектът не е „повече арбитраж“. Зареждането престава да вдига цената, на която зарежда, разреждането престава да я сваля, когато не е нужно, и вечерният пик изчезва.</p>
   </div>
 
@@ -315,9 +343,13 @@ Plotly.newPlot('chart', [
           tickfont: {color: '#5a7090', size: 11}, zeroline: false},
   annotations: [
     note('11:00', 105, '105: застъпено зареждане', -20, -45),
-    note('19:30', 164, 'ранно разреждане<br>на ~160', -10, -70),
     note('22:00', 519, '519 → SO 291', -40, -5),
-    note('12:45', 52, 'SO: една цена ~20', 0, -40),
+    note('12:45', 20, 'SO зареждане: една цена ~20<br>(днес ср. 55)', 0, -55),
+    note('19:00', 291, 'SO разреждане: една цена ~291<br>(днес ср. 315)', -70, -80),
+    {x: '15:30', y: 291, ax: '15:30', ay: 20, axref: 'x', ayref: 'y', showarrow: true,
+     arrowhead: 2, arrowside: 'end+start', arrowwidth: 1, arrowcolor: LINE, text: ''},
+    {x: '15:30', y: 155, text: 'спред ~271<br>(днес ~260)', showarrow: false, xanchor: 'left', xshift: 6,
+     font: {size: 10, color: LINE}},
   ]}, {responsive: true, displayModeBar: false});
 
 Plotly.newPlot('fleet', [
@@ -329,6 +361,8 @@ Plotly.newPlot('fleet', [
   yaxis: {title: {text: 'MW', font: {color: '#5a7090', size: 11}}, gridcolor: '#eef2f7',
           tickfont: {color: '#5a7090', size: 11}, zerolinecolor: '#c5d0de'},
   annotations: [
+    note('10:45', -1156, 'SO: равно ~1 160 MW', 0, 45),
+    note('21:30', 2839, 'SO: до ~2 840 MW в пика', -70, -10),
     note('19:30', 803, 'разрежда при 160–186', -40, -50),
     note('23:45', 814, 'свършва преди края', -40, -40),
   ]}, {responsive: true, displayModeBar: false});
